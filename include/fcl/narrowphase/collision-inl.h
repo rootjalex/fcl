@@ -126,19 +126,17 @@ std::size_t collide(
       {
         std::cerr << "Warning: collision function between node type " << node_type1 << " and node type " << node_type2 << " is not supported\n";
         res = 0;
-      }
-      else
+      } else {
         res = looktable.collision_matrix[node_type2][node_type1](o2, tf2, o1, tf1, nsolver, request, result);
-    }
-    else
-    {
+      }
+    } else {
       if(!looktable.collision_matrix[node_type1][node_type2])
       {
         std::cerr << "Warning: collision function between node type " << node_type1 << " and node type " << node_type2 << " is not supported\n";
         res = 0;
-      }
-      else
+      } else {
         res = looktable.collision_matrix[node_type1][node_type2](o1, tf1, o2, tf2, nsolver, request, result);
+      }
     }
   }
 

@@ -1,3 +1,6 @@
+#ifdef AJR_PROFILING
+#include "/Users/ajroot/projects/pldi-bonsai/apps/cd/cpu/fcl/profile.h"
+#endif
 /*
  * Software License Agreement (BSD License)
  *
@@ -89,6 +92,9 @@ MeshContinuousCollisionTraversalNode<BV>::MeshContinuousCollisionTraversalNode()
 template <typename BV>
 void MeshContinuousCollisionTraversalNode<BV>::leafTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(this->enable_statistics) this->num_leaf_tests++;
 
   const BVNode<BV>& node1 = this->model1->getBV(b1);

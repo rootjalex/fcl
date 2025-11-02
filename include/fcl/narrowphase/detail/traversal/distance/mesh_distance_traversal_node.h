@@ -105,6 +105,9 @@ public:
 
   S BVTesting(int b1, int b2) const
   {
+#ifdef AJR_PROFILING
+    fcl_aabb_counter++;
+#endif
     if (this->enable_statistics) this->num_bv_tests++;
 
     return distance(tf.linear(), tf.translation(), this->model1->getBV(b1).bv, this->model2->getBV(b2).bv);
@@ -146,6 +149,9 @@ public:
 
   S BVTesting(int b1, int b2) const
   {
+#ifdef AJR_PROFILING
+    fcl_aabb_counter++;
+#endif
     if (this->enable_statistics) this->num_bv_tests++;
 
     return distance(tf.linear(), tf.translation(), this->model1->getBV(b1).bv, this->model2->getBV(b2).bv);
@@ -187,6 +193,9 @@ public:
 
   S BVTesting(int b1, int b2) const
   {
+#ifdef AJR_PROFILING
+    fcl_aabb_counter++;
+#endif
     if (this->enable_statistics) this->num_bv_tests++;
 
     return distance(tf.linear(), tf.translation(), this->model1->getBV(b1).bv, this->model2->getBV(b2).bv);

@@ -1,3 +1,6 @@
+#ifdef AJR_PROFILING
+#include "/Users/ajroot/projects/pldi-bonsai/apps/cd/cpu/fcl/profile.h"
+#endif
 /*
  * Software License Agreement (BSD License)
  *
@@ -94,7 +97,9 @@ template <typename Shape, typename BV>
 bool ShapeBVHCollisionTraversalNode<Shape, BV>::BVTesting(int b1, int b2) const
 {
   FCL_UNUSED(b1);
-
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) num_bv_tests++;
   return !model2->getBV(b2).bv.overlap(model1_bv);
 }

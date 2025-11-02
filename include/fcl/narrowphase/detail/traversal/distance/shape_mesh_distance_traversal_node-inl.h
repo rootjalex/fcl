@@ -1,3 +1,6 @@
+#ifdef AJR_PROFILING
+#include "/Users/ajroot/projects/pldi-bonsai/apps/cd/cpu/fcl/profile.h"
+#endif
 /*
  * Software License Agreement (BSD License)
  *
@@ -70,7 +73,9 @@ void ShapeMeshDistanceTraversalNode<Shape, BV, NarrowPhaseSolver>::leafTesting(i
   FCL_UNUSED(b1);
 
   using S = typename BV::S;
-
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(this->enable_statistics) this->num_leaf_tests++;
 
   const BVNode<BV>& node = this->model2->getBV(b2);
@@ -189,7 +194,9 @@ ShapeMeshDistanceTraversalNodeRSS<Shape, NarrowPhaseSolver>::
 BVTesting(int b1, int b2) const
 {
   FCL_UNUSED(b1);
-
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
   return distance(this->tf2.linear(), this->tf2.translation(), this->model1_bv, this->model2->getBV(b2).bv);
 }
@@ -240,7 +247,9 @@ ShapeMeshDistanceTraversalNodekIOS<Shape, NarrowPhaseSolver>::
 BVTesting(int b1, int b2) const
 {
   FCL_UNUSED(b1);
-
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
   return distance(this->tf2.linear(), this->tf2.translation(), this->model1_bv, this->model2->getBV(b2).bv);
 }
@@ -291,7 +300,9 @@ ShapeMeshDistanceTraversalNodeOBBRSS<Shape, NarrowPhaseSolver>::
 BVTesting(int b1, int b2) const
 {
   FCL_UNUSED(b1);
-
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
   return distance(this->tf2.linear(), this->tf2.translation(), this->model1_bv, this->model2->getBV(b2).bv);
 }

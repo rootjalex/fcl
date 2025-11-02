@@ -1,3 +1,6 @@
+#ifdef AJR_PROFILING
+#include "/Users/ajroot/projects/pldi-bonsai/apps/cd/cpu/fcl/profile.h"
+#endif
 /*
  * Software License Agreement (BSD License)
  *
@@ -120,6 +123,9 @@ int BVHCollisionTraversalNode<BV>::getSecondRightChild(int b) const
 template <typename BV>
 bool BVHCollisionTraversalNode<BV>::BVTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) num_bv_tests++;
   return !model1->getBV(b1).overlap(model2->getBV(b2));
 }

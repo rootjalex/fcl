@@ -655,7 +655,6 @@ std::size_t BVHCollide(
     CollisionResult<typename BV::S>& result)
 {
   FCL_UNUSED(nsolver);
-
   return BVHCollide<BV>(o1, tf1, o2, tf2, request, result);
 }
 

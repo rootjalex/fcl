@@ -83,6 +83,9 @@ template <typename S>
 FCL_EXPORT
 void collisionRecurse(CollisionTraversalNodeBase<S>* node, int b1, int b2, BVHFrontList* front_list)
 {
+#ifdef AJR_PROFILING
+  fcl_rec_counter++;
+#endif
   bool l1 = node->isFirstNodeLeaf(b1);
   bool l2 = node->isSecondNodeLeaf(b2);
 

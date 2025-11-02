@@ -1,3 +1,6 @@
+#ifdef AJR_PROFILING
+#include "/Users/ajroot/projects/pldi-bonsai/apps/cd/cpu/fcl/profile.h"
+#endif
 /*
  * Software License Agreement (BSD License)
  *
@@ -98,6 +101,9 @@ template <typename BV>
 typename BV::S
 MeshConservativeAdvancementTraversalNode<BV>::BVTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
   Vector3<S> P1, P2;
   S d = this->model1->getBV(b1).distance(this->model2->getBV(b2), &P1, &P2);
@@ -111,6 +117,9 @@ MeshConservativeAdvancementTraversalNode<BV>::BVTesting(int b1, int b2) const
 template <typename BV>
 void MeshConservativeAdvancementTraversalNode<BV>::leafTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(this->enable_statistics) this->num_leaf_tests++;
 
   const BVNode<BV>& node1 = this->model1->getBV(b1);
@@ -684,7 +693,9 @@ void meshConservativeAdvancementOrientedNodeLeafTesting(
     int& num_leaf_tests)
 {
   using S = typename BV::S;
-
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(enable_statistics) num_leaf_tests++;
 
   const BVNode<BV>& node1 = model1->getBV(b1);

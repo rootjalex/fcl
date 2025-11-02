@@ -1,3 +1,6 @@
+#ifdef AJR_PROFILING
+#include "/Users/ajroot/projects/pldi-bonsai/apps/cd/cpu/fcl/profile.h"
+#endif
 /*
  * Software License Agreement (BSD License)
  *
@@ -64,7 +67,9 @@ template <typename BV, typename Shape, typename NarrowPhaseSolver>
 void MeshShapeCollisionTraversalNode<BV, Shape, NarrowPhaseSolver>::leafTesting(int b1, int b2) const
 {
   FCL_UNUSED(b2);
-
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(this->enable_statistics) this->num_leaf_tests++;
   const BVNode<BV>& node = this->model1->getBV(b1);
 
@@ -205,7 +210,9 @@ void meshShapeCollisionOrientedNodeLeafTesting(
   FCL_UNUSED(b2);
 
   using S = typename BV::S;
-
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(enable_statistics) num_leaf_tests++;
   const BVNode<BV>& node = model1->getBV(b1);
 
@@ -279,7 +286,9 @@ template <typename Shape, typename NarrowPhaseSolver>
 bool MeshShapeCollisionTraversalNodeOBB<Shape, NarrowPhaseSolver>::BVTesting(int b1, int b2) const
 {
   FCL_UNUSED(b2);
-
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return !overlap(this->tf1.linear(), this->tf1.translation(), this->model2_bv, this->model1->getBV(b1).bv);
@@ -305,7 +314,9 @@ template <typename Shape, typename NarrowPhaseSolver>
 bool MeshShapeCollisionTraversalNodeRSS<Shape, NarrowPhaseSolver>::BVTesting(int b1, int b2) const
 {
   FCL_UNUSED(b2);
-
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return !overlap(this->tf1.linear(), this->tf1.translation(), this->model2_bv, this->model1->getBV(b1).bv);
@@ -332,7 +343,9 @@ template <typename Shape, typename NarrowPhaseSolver>
 bool MeshShapeCollisionTraversalNodekIOS<Shape, NarrowPhaseSolver>::BVTesting(int b1, int b2) const
 {
   FCL_UNUSED(b2);
-
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return !overlap(this->tf1.linear(), this->tf1.translation(), this->model2_bv, this->model1->getBV(b1).bv);
@@ -359,7 +372,9 @@ template <typename Shape, typename NarrowPhaseSolver>
 bool MeshShapeCollisionTraversalNodeOBBRSS<Shape, NarrowPhaseSolver>::BVTesting(int b1, int b2) const
 {
   FCL_UNUSED(b2);
-
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
   return !overlap(this->tf1.linear(), this->tf1.translation(), this->model2_bv, this->model1->getBV(b1).bv);
 }

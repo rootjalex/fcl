@@ -1,3 +1,6 @@
+#ifdef AJR_PROFILING
+#include "/Users/ajroot/projects/pldi-bonsai/apps/cd/cpu/fcl/profile.h"
+#endif
 /*
  * Software License Agreement (BSD License)
  *
@@ -120,6 +123,9 @@ int BVHDistanceTraversalNode<BV>::getSecondRightChild(int b) const
 template <typename BV>
 typename BV::S BVHDistanceTraversalNode<BV>::BVTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
   return model1->getBV(b1).distance(model2->getBV(b2));
 }

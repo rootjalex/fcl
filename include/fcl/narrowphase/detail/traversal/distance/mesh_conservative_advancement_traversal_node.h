@@ -117,6 +117,9 @@ public:
 
   S BVTesting(int b1, int b2) const
   {
+#ifdef AJR_PROFILING
+    fcl_aabb_counter++;
+#endif
     if (this->enable_statistics)
       this->num_bv_tests++;
 
@@ -168,6 +171,9 @@ public:
 
   S BVTesting(int b1, int b2) const
   {
+#ifdef AJR_PROFILING
+    fcl_aabb_counter++;
+#endif
     if (this->enable_statistics)
       this->num_bv_tests++;
 

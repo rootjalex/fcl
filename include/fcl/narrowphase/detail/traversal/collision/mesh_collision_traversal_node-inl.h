@@ -1,3 +1,6 @@
+#ifdef AJR_PROFILING
+#include "/Users/ajroot/projects/pldi-bonsai/apps/cd/cpu/fcl/profile.h"
+#endif
 /*
  * Software License Agreement (BSD License)
  *
@@ -125,6 +128,9 @@ MeshCollisionTraversalNode<BV>::MeshCollisionTraversalNode()
 template <typename BV>
 void MeshCollisionTraversalNode<BV>::leafTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(this->enable_statistics) this->num_leaf_tests++;
 
   const BVNode<BV>& node1 = this->model1->getBV(b1);
@@ -291,6 +297,9 @@ MeshCollisionTraversalNodeOBB<S>::MeshCollisionTraversalNodeOBB()
 template <typename S>
 bool MeshCollisionTraversalNodeOBB<S>::BVTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return !overlap(R, T, this->model1->getBV(b1).bv, this->model2->getBV(b2).bv);
@@ -325,6 +334,9 @@ template <typename S>
 bool MeshCollisionTraversalNodeOBB<S>::BVTesting(
     int b1, int b2, const Matrix3<S>& Rc, const Vector3<S>& Tc) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return obbDisjoint(
@@ -338,6 +350,9 @@ template <typename S>
 bool MeshCollisionTraversalNodeOBB<S>::BVTesting(
     int b1, int b2, const Transform3<S>& tf) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return obbDisjoint(tf,
@@ -410,6 +425,9 @@ MeshCollisionTraversalNodeRSS<S>::MeshCollisionTraversalNodeRSS()
 template <typename S>
 bool MeshCollisionTraversalNodeRSS<S>::BVTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return !overlap(R, T, this->model1->getBV(b1).bv, this->model2->getBV(b2).bv);
@@ -452,6 +470,9 @@ MeshCollisionTraversalNodekIOS<S>::MeshCollisionTraversalNodekIOS()
 template <typename S>
 bool MeshCollisionTraversalNodekIOS<S>::BVTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return !overlap(R, T, this->model1->getBV(b1).bv, this->model2->getBV(b2).bv);
@@ -494,6 +515,9 @@ MeshCollisionTraversalNodeOBBRSS<S>::MeshCollisionTraversalNodeOBBRSS()
 template <typename S>
 bool MeshCollisionTraversalNodeOBBRSS<S>::BVTesting(int b1, int b2) const
 {
+#ifdef AJR_PROFILING
+  fcl_aabb_counter++;
+#endif
   if(this->enable_statistics) this->num_bv_tests++;
 
   return !overlap(R, T, this->model1->getBV(b1).bv, this->model2->getBV(b2).bv);
@@ -543,7 +567,9 @@ void meshCollisionOrientedNodeLeafTesting(
     CollisionResult<typename BV::S>& result)
 {
   using S = typename BV::S;
-
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(enable_statistics) num_leaf_tests++;
 
   const BVNode<BV>& node1 = model1->getBV(b1);
@@ -640,7 +666,9 @@ void meshCollisionOrientedNodeLeafTesting(
     CollisionResult<typename BV::S>& result)
 {
   using S = typename BV::S;
-
+#ifdef AJR_PROFILING
+  fcl_tri_counter++;
+#endif
   if(enable_statistics) num_leaf_tests++;
 
   const BVNode<BV>& node1 = model1->getBV(b1);
